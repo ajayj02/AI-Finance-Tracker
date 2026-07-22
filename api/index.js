@@ -1,4 +1,1 @@
-// root/api/index.js
-const app = require("../server/index.js");
-
-module.exports = app;
+module.exports = require("../server/app");

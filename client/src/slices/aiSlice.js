@@ -6,7 +6,7 @@ export const fetchInsights = createAsyncThunk(
   async (_, { getState, rejectWithValue }) => {
     try {
       const { transactions } = getState();
-      const response = await axios.post("http://localhost:5001/api/ai/insights", {
+      const response = await axios.post("/api/ai/insights", {
         transactions: transactions.items,
       });
       return response.data;

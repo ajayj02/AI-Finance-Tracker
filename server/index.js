@@ -1,16 +1,4 @@
-const path = require("path");
-const express = require("express");
-const cors = require("cors");
-
-require("dotenv").config({ path: path.join(__dirname, ".env") });
-
-const aiRoutes = require("./routes/ai");
-
-const app = express();
-app.use(cors());
-app.use(express.json());
-
-app.use("/api/ai", aiRoutes);
+const app = require("./app");
 
 // macOS AirPlay Receiver uses port 5000 by default
 const PORT = process.env.PORT || 5001;
@@ -26,5 +14,3 @@ server.on("error", (err) => {
   }
   process.exit(1);
 });
-
-module.exports = app;
