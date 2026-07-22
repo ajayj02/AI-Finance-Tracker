@@ -6,11 +6,12 @@ export const fetchInsights = createAsyncThunk(
   async (_, { getState, rejectWithValue }) => {
     try {
       const { transactions } = getState();
-      const response = await axios.post("http://localhost:5000/api/ai/insights", {
+      const response = await axios.post("http://localhost:5001/api/ai/insights", {
         transactions: transactions.items,
       });
       return response.data;
     } catch (err) {
+      console.error("Error fetching insights:", err);
       return rejectWithValue(
         err.response?.data?.error || "Failed to fetch insights"
       );

@@ -4,7 +4,7 @@ const { GoogleGenerativeAI } = require("@google/generative-ai");
 const router = express.Router();
 
 const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
-const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" });
+const model = genAI.getGenerativeModel({ model: "gemini-3.5-flash-lite" });
 
 router.post("/insights", async (req, res) => {
   try {
@@ -37,6 +37,10 @@ Respond ONLY with a valid JSON object (no markdown, no code fences) in this exac
     console.error("AI insights error:", err.message);
     res.status(500).json({ error: "Failed to generate insights" });
   }
+});
+
+router.get("/health", (req, res) => {
+  res.status(200).json({ status: 'OK', message: 'AI service is healthy' });
 });
 
 module.exports = router;
